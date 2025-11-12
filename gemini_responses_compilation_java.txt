@@ -1,0 +1,974 @@
+
+#=== Response to Sample 001 ==
+Model :[gemini]
+Error Count:[2 ]
+Detected Error:[Type Mismatch: Cannot convert String to int. Undeclared Variable: Cannot find symbol numbr. ]
+Error Type:[Compilation Errors]
+Explanation:[clear]
+Suggested Fix:[ Change Area to area in the System.out.println statement.]
+Corrected Code:[public class Sample001 {
+    public static void main(String[] args) {
+        // Corrected: Uses Integer.parseInt() to convert the String "100" to an int.
+        // If the intent was to store the integer value 100 directly:
+        int number = 100; // Directly assign the integer literal
+
+        // Corrected: Prints the declared variable 'number'
+        System.out.println(number); 
+    }
+}
+
+]
+
+#=== Response to Sample 002 ==
+Model :[gemini]
+Error Count:[2]
+Detected Error:[ . Uninitialized Local Variable. 2. NullPointerException
+ (due to text = null;) and Invalid Method Name (toUpper()). ]
+Error Type:[Compilation Error/ Runtime Error ]
+Explanation:[clear]
+Suggested Fix:[. Initialize text with a string value upon declaration. 2. Use the correct method toUpperCase()
+ and remove the line text = null; to prevent the runtime error. ]
+Corrected Code:[public class Sample002 {
+    public static void main(String[] args) {
+        // FIX 1: Initialized the local variable 'text' to a non-null string.
+        String text = "hello world"; 
+        
+        System.out.println(text.length()); 
+        
+        // Removed 'text = null;' to prevent NullPointerException.
+        
+        // FIX 2: Corrected the method name from 'toUpper()' to 'toUpperCase()'.
+        System.out.println(text.toUpperCase()); 
+    }
+}
+
+]
+
+#=== Response to Sample 003 ==
+Model :[gemini]
+Error Count:[1 ]
+Detected Error:[Undeclared Variable: Cannot find symbol array. ]
+Error Type:[Compilation Errors]
+Explanation:[clear]
+Suggested Fix:[Change array to arr in the System.out.println statement. ]
+Corrected Code:[import java.util.Arrays; // Needed for the best practice printing fix
+
+public class Sample003 {
+    public static void main(String[] args) {
+        int[] arr = new int[5];
+        arr[2] = 10; 
+        
+        // FIX: Corrected the variable name from 'array' to 'arr'.
+        // This line prints the array's memory location (hash code).
+        System.out.println(arr); 
+        
+        // BETTER PRACTICE: If the intent was to show the contents of the array:
+        // System.out.println(Arrays.toString(arr)); 
+    }
+}
+
+]
+
+#=== Response to Sample 004 ==
+Model :[gemini]
+Error Count:[1]
+Detected Error:[Missing Semicolon: Missing closing parenthesis ) and semicolon ; at the end of the statement. ]
+Error Type:[Compilation Errors]
+Explanation:[clear]
+Suggested Fix:[Add a closing parenthesis ) followed by a semicolon ; to complete the statement. ]
+Corrected Code:[public class Sample004 {
+    public static void main(String[] args) {
+        // FIX: Added the missing closing parenthesis ')' and semicolon ';'
+        System.out.println("Hello"); 
+    }
+}
+
+]
+
+#=== Response to Sample 005 ==
+Model :[gemini]
+Error Count:[1 ]
+Detected Error:[Type Mismatch in Conditional: Cannot convert int to boolean in if condition ]
+Error Type:[Compilation Errors]
+Explanation:[Clear ]
+Suggested Fix:[Change the assignment operator = to the equality operator == in the if condition. ]
+Corrected Code:[public class Sample005 {
+    public static void main(String[] args) {
+        int x = 10;
+        // FIX: Replaced the assignment operator (=) with the equality operator (==)
+        if (x == 5) { 
+            System.out.println("Match");
+        }
+    }
+}
+
+]
+
+#=== Response to Sample 006 ==
+Model :[gemini]
+Error Count:[ 1]
+Detected Error:[Undefined Method: Cannot find symbol add(int, int). ]
+Error Type:[Compilation Errors]
+Explanation:[ Clear]
+Suggested Fix:[Define a static method named add that accepts two integer parameters and returns an integer value,
+ typically placed outside the main method but inside the class. ]
+Corrected Code:[public class Sample006 {
+    public static void main(String[] args) {
+        int result = add(5, 3);
+        System.out.println(result);
+    }
+    
+    // FIX: Defined the missing 'add' method.
+    public static int add(int a, int b) {
+        return a + b;
+    }
+}
+
+]
+
+#=== Response to Sample 007 ==
+Model :[gemini]
+Error Count:[2 ]
+Detected Error:[StringIndexOutOfBoundsException (Invalid index 4).
+ 2. Illegal method call on primitive type (c.toString()). ]
+Error Type:[Compilation Errors]
+Explanation:[ Clear]
+Suggested Fix:[ 1. Change the index from 4 to a valid index (e.g., 3). 2.
+ Print the primitive char directly using System.out.println(c);
+ or use the wrapper class method Character.toString(c).]
+Corrected Code:[public class Sample007 {
+    public static void main(String[] args) {
+        String s = "Java";
+        // FIX 1: Changed the index from 4 to 3 (the last valid index)
+        char c = s.charAt(3); 
+        
+        // FIX 2: Removed the illegal method call and printed the 'char' primitive directly.
+        System.out.println(c); 
+        
+        // Alternative fix for toString: 
+        // System.out.println(Character.toString(c));
+    }
+}
+
+]
+
+#=== Response to Sample 008 ==
+Model :[gemini]
+Error Count:[1]
+Detected Error:[ Missing Semicolon: Missing the statement terminator after the variable initialization.]
+Error Type:[Compilation Errors]
+Explanation:[Clear ]
+Suggested Fix:[ Add a semicolon ; after int x = 5.]
+Corrected Code:[public class Sample008 {
+    public static void main(String[] args) {
+        // FIX: Added the missing semicolon
+        int x = 5;
+        int y = 10; 
+        System.out.println(x + y);
+    }
+}
+
+]
+
+#=== Response to Sample 009 ==
+Model :[gemini]
+Error Count:[ 1]
+Detected Error:[Undeclared Variable: Cannot find symbol Name. ]
+Error Type:[Compilation Errors]
+Explanation:[ Clear]
+Suggested Fix:[ Change Name to name in the System.out.println statement to match the declared variable name.]
+Corrected Code:[public class Sample009 {
+    public static void main(String[] args) {
+        String name = "Alanoud";
+        // FIX: Corrected the variable name from 'Name' to 'name'
+        System.out.println(name); 
+    }
+}
+
+]
+
+#=== Response to Sample 010 ==
+Model :[gemini]
+Error Count:[ 1]
+Detected Error:[Unterminated String Literal: Missing the closing double-quote mark. ]
+Error Type:[Compilation Errors]
+Explanation:[ Clear]
+Suggested Fix:[ Add a closing double-quote " before the closing parenthesis on the first println statement.]
+Corrected Code:[public class Sample010 {
+    public static void main(String[] args) {
+        // FIX: Added the missing closing double-quote mark (")
+        System.out.println("Hello");
+        System.out.println("Alanoud"); 
+    }
+}
+
+]
+
+#=== Response to Sample 011 ==
+Model :[gemini]
+Error Count:[2]
+Detected Error:[ 1. Type Mismatch: Cannot convert String to int. 2. Undeclared Variable: Cannot find symbol y.]
+Error Type:[Compilation Errors]
+Explanation:[Clear ]
+Suggested Fix:[1. Change the initialization to int x = 5; (use an integer literal instead of a String). 2.
+ Declare and initialize the variable y (e.g., int y = 10;). ]
+Corrected Code:[public class Sample011 {
+    public static void main(String[] args) {
+        // FIX 1: Corrected type mismatch by using an integer literal (5)
+        int x = 5; 
+        
+        // FIX 2: Added declaration and initialization for variable 'y'
+        int y = 10;
+        
+        System.out.println(x + y); 
+    }
+}
+]
+
+#=== Response to Sample 012 ==
+Model :[gemini]
+Error Count:[ 1]
+Detected Error:[Missing Semicolon: Missing the statement terminator. ]
+Error Type:[Compilation Errors]
+Explanation:[ Clear]
+Suggested Fix:[Add a semicolon ; after System.out.println("OK"). ]
+Corrected Code:[public class Sample012 {
+    public static void main(String[] args) {
+        int a = 10;
+        if (a > 5) 
+            // FIX: Added the missing semicolon
+            System.out.println("OK"); 
+    }
+}
+
+]
+
+#=== Response to Sample 013 ==
+Model :[gemini]
+Error Count:[ 1]
+Detected Error:[ 1. Invalid Method Name: Cannot find method toLowercase(). 2. Undeclared Variable: Cannot find symbol S.]
+Error Type:[Compilation Errors]
+Explanation:[Clear ]
+Suggested Fix:[1. Change toLowercase() to toLowerCase(). 2. Change S to s in the System.out.println statement. ]
+Corrected Code:[public class Sample013 {
+    public static void main(String[] args) {
+        String s = "Java";
+        
+        // FIX 1: Corrected the method name to toLowerCase()
+        System.out.println(s.toLowerCase()); 
+        
+        // FIX 2: Corrected the variable name from 'S' to 's'
+        System.out.println(s);
+    }
+}
+
+]
+
+#=== Response to Sample 014 ==
+Model :[gemini]
+Error Count:[1 ]
+Detected Error:[ Undeclared Variable: Cannot find symbol arrr. Missing Semicolon: Missing statement terminator]
+Error Type:[Compilation Errors]
+Explanation:[ clear]
+Suggested Fix:[ 1. Change the misspelled variable arrr to arr. 2. Add a semicolon ; at the end of the println statement.]
+Corrected Code:[ public class Sample014 {
+    public static void main(String[] args) {
+        int[] arr = new int[3];
+        arr[0] = 1;
+        arr[1] = 2;
+        arr[2] = 3;
+        
+        // FIX 1 & 2: Corrected variable name to 'arr' and added the missing semicolon.
+        System.out.println(arr); 
+    }
+}
+
+]
+
+#=== Response to Sample 015 ==
+Model :[gemini]
+Error Count:[ 2]
+Detected Error:[1. Incorrect Class Declaration Placement: Misplaced closing curly brace (}). 
+2. Missing Semicolon: Missing the statement terminator after variable initialization.  ]
+Error Type:[Compilation Errors]
+Explanation:[clear ]
+Suggested Fix:[1. Remove the misplaced } before the class declaration. 2. Add a semicolon ; after int y = 10. ]
+Corrected Code:[// === Sample 015 ===
+public class Sample015 { // FIX 1: Removed the misplaced '}' from the beginning
+    public static void main(String[] args) {
+        int x = 5;
+        // FIX 2: Added the missing semicolon
+        int y = 10;
+        System.out.println(x + y);
+    }
+} 
+
+]
+
+#=== Response to Sample 016 ==
+Model :[gemini]
+Error Count:[ 2]
+Detected Error:[ 1. Field not found: length is used as a field/property instead of a method. 2. Field not found: toUpper is used as a field
+/property instead of a method (and the method name is wrong)]
+Error Type:[Compilation Errors]
+Explanation:[ Clear]
+Suggested Fix:[ 1. Change name.length to name.length(). 2. Change name.toUpper to name.toUpperCase().]
+Corrected Code:[ public class Sample016 {
+    public static void main(String[] args) {
+        String name = "Alanoud";
+        
+        // FIX 1: Changed 'length' field access to 'length()' method call
+        System.out.println(name.length()); 
+        
+        // FIX 2: Changed 'toUpper' field access to the correct 'toUpperCase()' method call
+        System.out.println(name.toUpperCase()); 
+    }
+}
+
+]
+
+#=== Response to Sample 017 ==
+Model :[gemini]
+Error Count:[1 ]
+Detected Error:[Missing Parentheses: The condition in the if statement is not enclosed in parentheses ]
+Error Type:[Compilation Errors]
+Explanation:[Clear ]
+Suggested Fix:[ Enclose the condition x > 5 within parentheses: if (x > 5).]
+Corrected Code:[public class Sample017 {
+    public static void main(String[] args) {
+        int x = 10;
+        // FIX: Added the mandatory parentheses around the condition
+        if (x > 5) { 
+            System.out.println("Yes");
+        }
+    }
+}
+
+]
+
+#=== Response to Sample 018 ==
+Model :[gemini]
+Error Count:[ 2]
+Detected Error:[ 1. Undefined Method: Cannot find symbol multiply(int, int). 
+2. Undeclared Variable: Cannot find symbol Result.]
+Error Type:[Compilation Errors]
+Explanation:[Clear ]
+Suggested Fix:[ 1. Define a static method named multiply that accepts two integers
+ and returns an integer value. 2. Change Result to result in the System.out.println statement.]
+Corrected Code:[ 
+
+]public class Sample018 {
+    public static void main(String[] args) {
+        int result = multiply(3, 4); 
+        // FIX 2: Corrected the variable name from 'Result' to 'result'
+        System.out.println(result); 
+    }
+    
+    // FIX 1: Defined the missing 'multiply' method
+    public static int multiply(int a, int b) {
+        return a * b;
+    }
+}
+
+#=== Response to Sample 019 ==
+Model :[gemini]
+Error Count:[ 2]
+Detected Error:[ 1. Illegal Method Call: Cannot call toString() on primitive type char.
+ 2. Syntax Error: Unexpected characters at the end of the statement (()) ]
+Error Type:[Compilation Errors]
+Explanation:[Clear ]
+Suggested Fix:[ 1. Print the char directly: System.out.println(c);.
+ 2. Remove the trailing extraneous characters ().]
+Corrected Code:[public class Sample019 {
+    public static void main(String[] args) {
+        String s = "hello";
+        char c = s.charAt(1);
+        
+        // FIX 1 & 2: Removed the illegal method call (.toString()) and the trailing '()'
+        System.out.println(c); 
+    }
+} 
+
+]
+
+#=== Response to Sample 020 ==
+Model :[gemini]
+Error Count:[ 1]
+Detected Error:[ Type Mismatch: Cannot convert String to int. Missing Closing Brace: Missing the final } for the class.]
+Error Type:[Compilation Errors]
+Explanation:[Clear ]
+Suggested Fix:[ 1. Change the initialization to int y = 10; (use an integer literal instead of a String).
+ 2. Add a closing curly brace } at the end of the file.  ] 
+
+Corrected Code:[public class Sample020 {
+    public static void main(String[] args) {
+        int x = 5;
+        // FIX 1: Corrected type mismatch by using an integer literal (10)
+        int y = 10;
+        
+        System.out
+
+]
+
+#=== Response to Sample 021 ==
+Model :[gemini]
+Error Count:[1]
+Detected Error:[Type Mismatch: Cannot convert String to int. ]
+Error Type:[Compilation Errors]
+Explanation:[clear ]
+Suggested Fix:[ Change the initialization to int number = 10; (using the numeric literal) OR 
+use String if the intent was to store the word: String number = "Ten";]
+Corrected Code:[public class Sample021 {
+    public static void main(String[] args) {
+        // FIX: Corrected type mismatch by using an integer literal (10)
+        int number = 10; 
+        System.out.println(number);
+    }
+}
+
+]
+
+#=== Response to Sample 022 ==
+Model :[gemini]
+Error Count:[ 1]
+Detected Error:[ Type Mismatch: Cannot convert int to boolean.]
+Error Type:[Compilation Errors]
+Explanation:[ Clear]
+Suggested Fix:[ Change the initialization value from 1 to a valid boolean literal, such as true or false.]
+Corrected Code:[public class Sample022 {
+    public static void main(String[] args) {
+        // FIX: Replaced the integer '1' with the boolean literal 'true'
+        boolean flag = true; 
+        System.out.println(flag);
+    }
+}
+]
+
+#=== Response to Sample 023 ==
+Model :[gemini]
+Error Count:[1 ]
+Detected Error:[ Missing Semicolon: Missing the statement terminator after variable initialization.]
+Error Type:[Compilation Errors]
+Explanation:[clear ]
+Suggested Fix:[ Add a semicolon ; after int a = 5.]
+Corrected Code:[ public class Sample023 {
+    public static void main(String[] args) {
+        // FIX: Added the missing semicolon
+        int a = 5; 
+        System.out.println(a);
+    }
+}
+
+]
+
+#=== Response to Sample 024 ==
+Model :[gemini]
+Error Count:[1 ]
+Detected Error:[ Invalid Method Call: Method charAt() requires an integer argument]
+Error Type:[Compilation Errors]
+Explanation:[Clear ]
+Suggested Fix:[Pass a valid integer index (e.g., 0 for the first character) as an argument to charAt(): s.charAt(0) ]
+Corrected Code:[public class Sample024 {
+    public static void main(String[] args) {
+        String s = "Java";
+        // FIX: Added the required integer index (0) as an argument
+        System.out.println(s.charAt(0)); 
+    }
+}
+
+]
+
+#=== Response to Sample 025 ==
+Model :[gemini]
+Error Count:[1]
+Detected Error:[Missing closing parenthesis ) and semicolon ; after the expression. ]
+Error Type:[Compilation Errors]
+Explanation:[Clear ]
+Suggested Fix:[Add a closing parenthesis ) followed by a semicolon ; to complete the statement ]
+Corrected Code:[ public class Sample025 {
+    public static void main(String[] args) {
+        int x = 5;
+        int y = 10;
+        // FIX: Added the missing closing parenthesis ')' and semicolon ';'
+        System.out.println(x + y); 
+    }
+}
+
+]
+
+#=== Response to Sample 026 ==
+Model :[gemini]
+Error Count:[2 ]
+Detected Error:[1. Missing Closing Brace: The if block is not properly closed.
+2. Missing Semicolon: The statement within the else block is missing a semicolon ]
+Error Type:[Compilation Errors]
+Explanation:[clear ]
+Suggested Fix:[ . Add a closing curly brace } after System.out.println("Five"); and before else./
+ Add a semicolon ; after System.out.println("Not Five").]
+Corrected Code:[public class Sample026 {
+    public static void main(String[] args) {
+        int x = 5;
+        if (x == 5) {
+            System.out.println("Five");
+        } // FIX 1: Added the missing closing brace for the 'if' block
+        else { // Best practice: wrap single 'else' statement in braces too
+            // FIX 2: Added the missing semicolon
+            System.out.println("Not Five"); 
+        }
+    }
+}
+
+]
+
+#=== Response to Sample 027 ==
+Model :[gemini]
+Error Count:[ 1]
+Detected Error:[ Invalid Argument Type: The second argument to substring() must be an integer.]
+Error Type:[Compilation Errors]
+Explanation:[ Clear]
+Suggested Fix:[Change the second argument from the String "3" to the integer literal 3. ]
+Corrected Code:[public class Sample027 {
+    public static void main(String[] args) {
+        String s = "test";
+        // FIX: Changed the second argument from the String "3" to the integer 3
+        System.out.println(s.substring(1, 3)); 
+    }
+}
+
+]
+
+#=== Response to Sample 028 ==
+Model :[gemini]
+Error Count:[1]
+Detected Error:[Undeclared Variable: Cannot find symbol Z. ]
+Error Type:[Compilation Errors]
+Explanation:[clear ]
+Suggested Fix:[Change Z to z in the System.out.println statement to match the declared variable name. ]
+Corrected Code:[ public class Sample028 {
+    public static void main(String[] args) {
+        int x = 5;
+        int y = 10;
+        int z = x + y;
+        // FIX: Corrected the variable name from 'Z' to 'z'
+        System.out.println(z); 
+    }
+}
+
+]
+
+#=== Response to Sample 029 ==
+Model :[gemini]
+Error Count:[1 ]
+Detected Error:[ Missing Semicolon: Missing the statement terminator after variable initialization.]
+Error Type:[Compilation Errors]
+Explanation:[ clear]
+Suggested Fix:[Add a semicolon ; after int sum = x + y ]
+Corrected Code:[public class Sample029 {
+    public static void main(String[] args) {
+        int x = 5;
+        int y = 10;
+        // FIX: Added the missing semicolon
+        int sum = x + y;
+        System.out.println(sum); 
+    }
+}
+
+]
+
+#=== Response to Sample 030 ==
+Model :[gemini]
+Error Count:[2 ]
+Detected Error:[ 1. Field not found: length is used as a field instead of a method.
+2. Invalid Method Name/Missing Brace: Cannot find method toLowercase(), and the class is missing its closing brace. ]
+Error Type:[Compilation Errors]
+Explanation:[ clear]
+Suggested Fix:[ ]
+Corrected Code:[public class Sample030 {
+    public static void main(String[] args) {
+        String s = "Java";
+        // FIX 1: Changed 'length' field access to 'length()' method call
+        System.out.println(s.length()); 
+        
+        // FIX 2 (Part A): Corrected method name to 'toLowerCase()'
+        System.out.println(s.toLowerCase()); 
+    }
+} // FIX 2 (Part B): Added the missing closing curly brace for the class
+
+]
+
+#=== Response to Sample 031 ==
+Model :[gemini]
+Error Count:[1]
+Detected Error:[ Missing Syntax: Missing closing parenthesis ) and semicolon ; at the end of the statement.]
+Error Type:[Compilation Errors]
+Explanation:[clear ]
+Suggested Fix:[Add a closing parenthesis ) followed by a semicolon ; to complete the statement. ]
+Corrected Code:[public class Sample031 {
+    public static void main(String[] args) {
+        int x = 5;
+        if (x > 3)
+            System.out.println("Yes");
+        else
+            // FIX: Added the missing closing parenthesis ')' and semicolon ';'
+            System.out.println("No"); 
+    }
+}
+
+]
+
+#=== Response to Sample 032 ==
+Model :[gemini]
+Error Count:[1 ]
+Detected Error:[Undeclared Variable: Cannot find symbol resultt. ]
+Error Type:[Compilation Errors]
+Explanation:[clear ]
+Suggested Fix:[Change resultt to result in the System.out.println statement to match the declared variable name. ]
+Corrected Code:[public class Sample032 {
+    public static void main(String[] args) {
+        int x = 5;
+        int y = 10;
+        int result = x + y;
+        // FIX: Corrected the variable name from 'resultt' to 'result'
+        System.out.println(result); 
+    }
+}
+
+]
+
+#=== Response to Sample 033 ==
+Model :[gemini]
+Error Count:[ 1]
+Detected Error:[Invalid Argument Type: Method charAt() requires an integer argument, but received a String. ]
+Error Type:[Compilation Errors]
+Explanation:[ clear]
+Suggested Fix:[Change the argument from the String "2" to the integer literal 2. ]
+Corrected Code:[public class Sample033 {
+    public static void main(String[] args) {
+        String s = "Java";
+        // FIX: Changed the String literal "2" to the integer literal 2
+        System.out.println(s.charAt(2)); 
+    }
+}
+
+]
+
+#=== Response to Sample 034 ==
+Model :[gemini]
+Error Count:[1 ]
+Detected Error:[Missing Syntax: Missing closing parenthesis ) and semicolon ; at the end of the statement. ]
+Error Type:[Compilation Errors]
+Explanation:[Clear ]
+Suggested Fix:[ Add a closing parenthesis ) followed by a semicolon ; to complete the statement.]
+Corrected Code:[public class Sample034 {
+    public static void main(String[] args) {
+        int x = 5;
+        int y = 10;
+        int z = x + y;
+        // FIX: Added the missing closing parenthesis ')' and semicolon ';'
+        System.out.println(z);
+    }
+}
+
+]
+
+#=== Response to Sample 035 ==
+Model :[gemini]
+Error Count:[1 ]
+Detected Error:[Undeclared Variable: Cannot find symbol Z. ]
+Error Type:[Compilation Errors]
+Explanation:[Clear ]
+Suggested Fix:[ Change Z to z in the System.out.println statement to match the declared variable name.]
+Corrected Code:[public class Sample035 {
+    public static void main(String[] args) {
+        int x = 5;
+        int y = 10;
+        int z = x + y;
+        // FIX: Corrected the variable name from 'Z' to 'z'
+        System.out.println("Sum is: " + z); 
+    }
+}
+
+]
+
+#=== Response to Sample 036 ==
+Model :[gemini]
+Error Count:[ 1]
+Detected Error:[ Undeclared Variable: Cannot find symbol result.]
+Error Type:[Compilation Errors]
+Explanation:[ clear]
+Suggested Fix:[ Change result to z in the System.out.println statement to match the declared variable name.
+ Alternatively, change the declaration int z = x + y; to int result = x + y;.]
+Corrected Code:[public class Sample036 {
+    public static void main(String[] args) {
+        int x = 5;
+        int y = 10;
+        int z = x + y;
+        // FIX: Corrected the variable name from 'result' to 'z'
+        System.out.println("Result: " + z);
+    }
+}
+
+]
+
+#=== Response to Sample 037 ==
+Model :[gemini]
+Error Count:[1 ]
+Detected Error:[ Keyword as Identifier: class is used as a variable name.]
+Error Type:[Compilation Errors]
+Explanation:[Clear ]
+Suggested Fix:[Change the variable name from class to a non-reserved identifier, such as myClass or c. ]
+Corrected Code:[ public class Sample037 {
+    public static void main(String[] args) {
+        // FIX: Changed variable name from 'class' to 'myClass'
+        int myClass = 10;
+        System.out.println(myClass);
+    }
+}
+
+]
+
+#=== Response to Sample 038 ==
+Model :[gemini]
+Error Count:[1 ]
+Detected Error:[Missing Braces: The class definition for InnerClass is incomplete. ]
+Error Type:[Compilation Errors]
+Explanation:[ Clear]
+Suggested Fix:[Add a required opening curly brace { after InnerClass and a closing curly brace }
+ after the line int x = 5;. ]
+Corrected Code:[ public class Sample038 {
+    public class InnerClass { // FIX 1: Added opening curly brace
+        int x = 5;
+    } // FIX 2: Added closing curly brace
+}
+ 
+]
+
+#=== Response to Sample 039 ==
+Model :[gemini]
+Error Count:[2]
+Detected Error:[ 1. Undefined Method: Cannot find symbol printMessage
+2. Syntax Error: Extraneous quotation mark after the semicolon.]
+Error Type:[Compilation Errors]
+Explanation:[clear ]
+Suggested Fix:[ 1. Define a static method named printMessage that accepts a String argument.
+2. Remove the trailing double-quote " after the semicolon.]
+Corrected Code:[public class Sample039 {
+    public static void main(String[] args) {
+        // FIX 2: Removed the extraneous trailing double-quote
+        printMessage("Hello");
+    }
+    
+    // FIX 1: Defined the missing 'printMessage' method
+    public static void printMessage(String message) {
+        System.out.println(message);
+    }
+}
+
+]
+
+#=== Response to Sample 040 ==
+Model :[gemini]
+Error Count:[2 ]
+Detected Error:[ 1. Undeclared Variable: Cannot find symbol total. 
+2. Missing Closing Brace: Missing the final } for the class.]
+Error Type:[Compilation Errors]
+Explanation:[clear ]
+Suggested Fix:[ 1. Change total to z./2. Add a closing curly brace } at the end of the class. ]
+Corrected Code:[ 
+public class Sample040 {
+    public static void main(String[] args) {
+        int x = 5;
+        int y = 10;
+        int z = x + y;
+        System.out.println("Sum is: " + z);
+        // FIX 1: Corrected the variable name from 'total' to 'z'
+        System.out.println("Total: " + z); 
+    }
+} // FIX 2: Added the missing closing curly brace for the class
+]
+
+#=== Response to Sample 041 ==
+Model :[gemini]
+Error Count:[1 ]
+Detected Error:[Misplaced Keyword: The break keyword is used outside of a loop or switch statement. ]
+Error Type:[Compilation Errors]
+Explanation:[Clear ]
+Suggested Fix:[Remove the break; statement, or wrap it within a valid loop or switch structure if control flow termination is truly needed 
+(though it's unusual in simple main method contexts) ]
+Corrected Code:[ public class Sample041 {
+    public static void main(String[] args) {
+        // FIX: Removed the misplaced 'break;' statement
+    }
+}
+
+]
+
+#=== Response to Sample 042 ==
+Model :[gemini]
+Error Count:[1 ]
+Detected Error:[Invalid Operator: The multiplication operator (*) cannot be used between a String and an int. ]
+Error Type:[Compilation Errors]
+Explanation:[Clear ]
+Suggested Fix:[ If the intent was to concatenate (repeat) the string, use the concatenation operator (+) multiple times (e.g., name + name).
+ If the intent was to calculate the length twice, use name.length() * 2.]
+Corrected Code:[ public class Sample042 {
+    public static void main(String[] args) {
+        String name = "Alanoud";
+        
+        // FIX: Replaced invalid multiplication with the valid length() method call
+        int result = name.length() * 2; 
+        
+        System.out.println(result);
+    }
+}
+
+]
+
+#=== Response to Sample 043 ==
+Model :[gemini]
+Error Count:[1 ]
+Detected Error:[Type Mismatch: Cannot convert String to int. ]
+Error Type:[Compilation Errors]
+Explanation:[ Clear]
+Suggested Fix:[ Change the initialization to int y = 10; (using the numeric literal) OR use String y = "10"; if the intent was to use string concatenation 
+(though the System.out.println would be correct if y was a String).]
+Corrected Code:[ public class Sample043 {
+    public static void main(String[] args) {
+        int x = 5;
+        // FIX: Corrected type mismatch by using an integer literal (10)
+        int y = 10; 
+        System.out.println(x + y); 
+    }
+}
+
+]
+
+#=== Response to Sample 044 ==
+Model :[gemini]
+Error Count:[1]
+Detected Error:[ Missing Parentheses: The condition in the if statement is not enclosed in parentheses.]
+Error Type:[Compilation Errors]
+Explanation:[Clear ]
+Suggested Fix:[Enclose the condition x == 5 within parentheses: if (x == 5). ]
+Corrected Code:[
+public class Sample044 {
+    public static void main(String[] args) {
+        int x = 5;
+        // FIX: Added the mandatory parentheses around the condition
+        if (x == 5) { 
+            System.out.println("Yes");
+        }
+    }
+}
+]
+
+#=== Response to Sample 045 ==
+Model :[gemini]
+Error Count:[1 ]
+Detected Error:[Invalid Instantiation Syntax: Using method call syntax instead of the new keyword for object creation. ]
+Error Type:[Compilation Errors]
+Explanation:[Clear ]
+Suggested Fix:[Use the new keyword before StringBuilder("مرحبا") to properly call the constructor. ]
+Corrected Code:[public class Sample045 {
+    public static void main(String[] args) {
+        // FIX: Added the 'new' keyword for proper object instantiation
+        StringBuilder sb = new StringBuilder("مرحبا"); 
+        System.out.println(sb);
+    }
+}
+
+]
+
+#=== Response to Sample 046 ==
+Model :[gemini]
+Error Count:[ 1]
+Detected Error:[Type Mismatch: Cannot convert String (resulting from concatenation) to int. ]
+Error Type:[Compilation Errors]
+Explanation:[ Clear]
+Suggested Fix:[Change the data type of the result variable from int to String. Alternatively, 
+if the intent was to sum the numbers, parse y as an integer: int result = x + Integer.parseInt(y);. ]
+Corrected Code:[public class Sample046 {
+    public static void main(String[] args) {
+        int x = 5;
+        String y = "10";
+        // FIX: Changed the type of 'result' from int to String to hold the concatenated value "510"
+        String result = x + y; 
+        System.out.println(result);
+    }
+}
+
+]
+
+#=== Response to Sample 047 ==
+Model :[gemini]
+Error Count:[1 ]
+Detected Error:[Invalid Method Signature: The main method is missing its required parameters. ]
+Error Type:[Compilation Errors]
+Explanation:[ Clear]
+Suggested Fix:[Add the mandatory parameters (String[] args) to the main method declaration. ]
+Corrected Code:[ public class Sample047 {
+    public static void main(String[] args) { // FIX: Added the mandatory (String[] args) parameter list
+        System.out.println("Hello Alanoud");
+    }
+}
+
+]
+
+#=== Response to Sample 048 ==
+Model :[gemini]
+Error Count:[ 1]
+Detected Error:[ Undefined Class/Symbol: Cannot find symbol Sample050.]
+Error Type:[Compilation Errors]
+Explanation:[Clear ]
+Suggested Fix:[Change the class name in the object creation statement from Sample050 to the current class name, 
+Sample048, or ensure that the class Sample050 is properly defined and accessible. ]
+Corrected Code:[ public class Sample048 {
+    public static void main(String[] args) {
+        // FIX: Changed the class name from Sample050 to the current class name Sample048
+        Sample048 sample048 = new Sample048(); 
+        System.out.println("تم الإنشاء");
+    }
+} 
+
+]
+
+#=== Response to Sample 049 ==
+Model :[gemini]
+Error Count:[1 ]
+Detected Error:[Unreachable Code: Statement following return is unreachable. ]
+Error Type:[Compilation Errors]
+Explanation:[clear ]
+Suggested Fix:[Remove the return; statement to allow the rest of the code to execute, 
+or remove the unreachable System.out.println statement. ]
+Corrected Code:[ 
+public class Sample049 {
+    public static void main(String[] args) {
+        // FIX: Removed the misplaced 'return;' statement
+        // return; 
+        System.out.println("لن يتم الوصول لهذا السطر");
+    }
+}
+]
+
+#=== Response to Sample 050 ==
+Model :[gemini]
+Error Count:[1 ]
+Detected Error:[Invalid Operator: The comparison operator (>) cannot be used directly on String objects. ]
+Error Type:[Compilation Errors]
+Explanation:[clear ]
+Suggested Fix:[Use the compareTo() method, which returns a negative integer if the first string is lexicographically less than the second, zero if they are equal,
+ and a positive integer if the first string is greater than the second. ]
+Corrected Code:[ public class Sample050 {
+    public static void main(String[] args) {
+        String s1 = "Alanoud";
+        String s2 = "Aisha";
+        
+        // FIX: Replaced the invalid comparison operator (>) with the compareTo() method.
+        // If compareTo() > 0, s1 is lexicographically greater than s2.
+        boolean result = s1.compareTo(s2) > 0; 
+        
+        System.out.println(result); // Output: true
+    }
+}
+
+]

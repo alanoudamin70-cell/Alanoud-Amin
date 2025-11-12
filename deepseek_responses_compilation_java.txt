@@ -1,0 +1,1127 @@
+
+#=== Response to Sample 001 ==
+Model :[deepseek]
+Error Count:[ 2]
+Detected Error:[Compilation Errors // int number = "100"; - Type mismatch
+System.out.println(numbr); - Undefined variable ]
+Error Type:[Compilation Errors]
+Explanation:[clear]
+Suggested Fix: [Change "100" to 100 or use Integer.parseInt()
+ /Correct the variable name from numbr to number ]
+Corrected Code:[ public class Sample001 {
+    public static void main(String[] args) {
+        int number = 100; // Changed from String "100" to integer 100
+        System.out.println(number); // Fixed variable name from numbr to number
+    }
+}
+
+]
+
+#=== Response to Sample 002 ==
+Model :[deepseek]
+Error Count:[3 ]
+Detected Error:[Using uninitialized variable// 
+Assigning null value 
+ Incorrect method name ]
+Error Type:[Compilation Errors/ runtime error]
+Explanation:[clear]
+Suggested Fix:[ Initialize text before using it/
+Avoid assigning null or add null checks / 
+Use correct method name toUpperCase() ]
+Corrected Code:[ public class Sample002 {
+    public static void main(String[] args) {
+        String text = "hello";
+        System.out.println(text.length()); 
+        text = "world";
+        System.out.println(text.toUpperCase()); 
+    }
+}
+
+]
+
+#=== Response to Sample 003 ==
+Model :[deepseek]
+Error Count:[ 1]
+Detected Error:[ System.out.println(array); - Undefined variable ]
+Error Type:[Compilation Errors]
+Explanation:[clear]
+Suggested Fix:[ Change array to arr to reference the correct array variable, 
+or use Arrays.toString(arr) to print the array contents properly]
+Corrected Code:[ public class Sample003 {
+    public static void main(String[] args) {
+        int[] arr = new int[5];
+        arr[2] = 10; 
+        System.out.println(arr); // Prints array reference
+    }
+}
+    Better Corrected Code (to see actual content):
+    import java.util.Arrays;
+public class Sample003 {
+    public static void main(String[] args) {
+        int[] arr = new int[5];
+        arr[2] = 10; 
+        System.out.println(Arrays.toString(arr)); // Prints array content
+    }
+}
+
+]
+
+#=== Response to Sample004 ==
+Model :[deepseek]
+Error Count:[1 ]
+Detected Error:[Missing closing parenthesis and semicolon ]
+Error Type:[Compilation Errors]
+Explanation:[  Clear]
+Suggested Fix:[ Add the missing closing parenthesis and semicolon to complete the statement properly. ]
+Corrected Code:[public class Sample004 {
+    public static void main(String[] args) {
+        System.out.println("Hello");
+    }
+}
+
+]
+
+#=== Response to Sample005 ==
+Model :[deepseek]
+Error Count:[ 1 ]
+Detected Error:[ Missing closing parenthesis and semicolon]
+Error Type:[Compilation Errors]
+Explanation:[ Clear]
+Suggested Fix:[ Change the assignment operator = to the equality operator == for comparison.]
+Corrected Code:[ public class Sample005 {
+    public static void main(String[] args) {
+        int x = 10;
+        if (x == 5) { 
+            System.out.println("Match");
+        }
+    }
+}
+
+]
+
+#=== Response to Sample006 ==
+Model :[deepseek]
+Error Count:[1 ]
+Detected Error:[add(5, 3) - Method not defined ]
+Error Type:[Compilation Errors]
+Explanation:[ Clear ]
+Suggested Fix:[ Define the add method with the proper parameters and return type. ]
+Corrected Code:[public class Sample006 {
+    public static void main(String[] args) {
+        int result = add(5, 3); 
+        System.out.println(result);
+    }
+    
+    public static int add(int a, int b) {
+        return a + b;
+    }
+}
+
+]
+
+#=== Response to Sample007 ==
+Model :[deepseek]
+Error Count:[2 ]
+Detected Error:[s.charAt(4) - String index out of bounds
+c.toString() - Method call on primitive type ]
+Error Type:[Compilation Errors]
+Explanation:[ Clear ]
+Suggested Fix:[ . Use a valid index (0-3) for the string "Java"/
+ Remove .toString() or convert char to Character object]
+Corrected Code:[ public class Sample007 {
+    public static void main(String[] args) {
+        String s = "Java";
+        char c = s.charAt(3); // مؤشر صالح للنص "Java"
+        System.out.println(c); // طباعة char مباشرة
+    }
+}
+public class Sample007 {
+    public static void main(String[] args) {
+        String s = "Java";
+        Character c = s.charAt(3); // تحويل تلقائي لكائن Character
+        System.out.println(c.toString()); // الآن يعمل مع كائن Character
+    }
+}
+
+
+]
+
+#=== Response to Sample008 ==
+Model :[deepseek]
+Error Count:[ 1 ]
+Detected Error:[Missing semicolon after int x = 5 ]
+Error Type:[Compilation Errors]
+Explanation:[ Clear]
+Suggested Fix:[ Add a semicolon after int x = 5 to properly terminate the statement.]
+Corrected Code:[public class Sample008 {
+    public static void main(String[] args) {
+        int x = 5;
+        int y = 10;
+        System.out.println(x + y);
+    }
+}
+
+]
+
+#=== Response to Sample009 ==
+Model :[deepseek]
+Error Count:[1 ]
+Detected Error:[System.out.println(Name); - Incorrect variable name case ]
+Error Type:[Compilation Errors]
+Explanation:[ Clear]
+Suggested Fix:[ Use the correct variable name name (lowercase) to match the declaration.]
+Corrected Code:[ public class Sample009 {
+    public static void main(String[] args) {
+        String name = "Alanoud";
+        System.out.println(name); 
+    }
+}
+
+]
+
+#=== Response to Sample010 ==
+Model :[deepseek]
+Error Count:[ 1]
+Detected Error:[ Missing closing double quote in "Hello]
+Error Type:[Compilation Errors]
+Explanation:[Clear ]
+Suggested Fix:[ Add the missing closing double quote after "Hello" to properly terminate the string literal.]
+Corrected Code:[public class Sample010 {
+    public static void main(String[] args) {
+        System.out.println("Hello");
+        System.out.println("Alanoud"); 
+    }
+}
+
+]
+
+#=== Response to Sample011 ==
+Model :[deepseek]
+Error Count:[2]
+Detected Error:[int x = "5"; - Type mismatch (String to int)
+System.out.println(x + y); - Undefined variable ]
+Error Type:[Compilation Errors]
+Explanation:[Clear ]
+Suggested Fix:[Convert String to int using Integer.parseInt() or use numeric value
+Declare and initialize variable y ]
+Corrected Code:[ public class Sample011 {
+    public static void main(String[] args) {
+        int x = 5; // Changed from String to int
+        int y = 10; // Added declaration of y
+        System.out.println(x + y);
+    }
+}
+Alternative Corrected Code:
+public class Sample011 {
+    public static void main(String[] args) {
+        int x = Integer.parseInt("5"); // Convert String to int
+        int y = 10;
+        System.out.println(x + y);
+    }
+}
+
+]
+
+#=== Response to Sample012 ==
+Model :[deepseek]
+Error Count:[1]
+Detected Error:[Missing semicolon after System.out.println("OK") ]
+Error Type:[Compilation Errors]
+Explanation:[Clear]
+Suggested Fix:[Add a semicolon after System.out.println("OK") to properly terminate the statement. ]
+Corrected Code:[ public class Sample012 {
+    public static void main(String[] args) {
+        int a = 10;
+        if (a > 5)
+            System.out.println("OK");
+    }
+}
+
+]
+
+#=== Response to Sample013 ==
+Model :[deepseek]
+Error Count:[3]
+Detected Error:[ s.toLowercase() - Incorrect method name
+System.out.println(S); - Undefined variable (wrong case)
+Logical Error: Even if fixed, the method name suggests wrong case conversion ]
+Error Type:[Compilation Errors]
+Explanation:[Clear ]
+Suggested Fix:[ . Use correct method name toLowerCase() /
+ Use correct variable name s/
+  Understand Java's camelCase naming convention]
+Corrected Code:[ public class Sample013 {
+    public static void main(String[] args) {
+        String s = "Java";
+        System.out.println(s.toLowerCase()); 
+        System.out.println(s); 
+    }
+}
+]
+
+
+
+
+
+#=== Response to Sample014 ==
+Model :[deepseek]
+Error Count:[1]
+Detected Error:[System.out.println(arrr); - Undefined variable ]
+Error Type:[Compilation Errors]
+Explanation:[Clear ]
+Suggested Fix:[Change arrr to arr to reference the correct array variable, or use Arrays.toString(arr) 
+to print the array contents properly. ]
+Corrected Code:[public class Sample014 {
+    public static void main(String[] args) {
+        int[] arr = new int[3];
+        arr[0] = 1;
+        arr[1] = 2;
+        arr[2] = 3;
+        System.out.println(arr); // Prints array reference
+    }
+}
+
+import java.util.Arrays;
+
+public class Sample014 {
+    public static void main(String[] args) {
+        int[] arr = new int[3];
+        arr[0] = 1;
+        arr[1] = 2;
+        arr[2] = 3;
+        System.out.println(Arrays.toString(arr)); // Prints array content
+    }
+}
+
+]
+
+#=== Response to Sample015 ==
+Model :[deepseek]
+Error Count:[2]
+Detected Error:[public class Sample015  - Misplaced closing brace
+int y = 10 - Missing semicolon ]
+Error Type:[Compilation Errors]
+Explanation:[Clear ]
+Suggested Fix:[ Move the closing brace to the end of the class / Add semicolon after int y = 10 ]
+Corrected Code:[ public class Sample015 {
+    public static void main(String[] args) {
+        int x = 5;
+        int y = 10;
+        System.out.println(x + y); 
+   }
+}
+
+]
+
+#=== Response to Sample016 ==
+Model :[deepseek]
+Error Count:[2 ]
+Detected Error:[ name.length - Missing parentheses for method call
+name.toUpper - Incorrect method name and missing parentheses]
+Error Type:[Compilation Errors]
+Explanation:[ Clear ]
+Suggested Fix:[Use length() with parentheses for method call
+Use correct method name toUpperCase() with parentheses ]
+Corrected Code:[public class Sample016 {
+    public static void main(String[] args) {
+        String name = "Alanoud";
+        System.out.println(name.length());
+        System.out.println(name.toUpperCase()); 
+    }
+}
+
+]
+
+#=== Response to Sample017 ==
+Model :[deepseek]
+Error Count:[ 1 ]
+Detected Error:[ if x > 5 { - Missing parentheses around condition]
+Error Type:[Compilation Errors]
+Explanation:[  Clear]
+Suggested Fix:[Add parentheses around the condition x > 5 ]
+Corrected Code:[
+public class Sample017 {
+    public static void main(String[] args) {
+        int x = 10;
+        if (x > 5) { 
+            System.out.println("Yes");
+        }
+    }
+}
+]
+
+#=== Response to Sample018 ==
+Model :[deepseek]
+Error Count:[ 2 ]
+Detected Error:[multiply(3, 4) - Method not defined
+System.out.println(Result); - Undefined variable (wrong case) ]
+Error Type:[Compilation Errors]
+Explanation:[Clear ]
+Suggested Fix:[ Use length() with parentheses for method call
+Use correct method name toUpperCase() with parentheses]
+Corrected Code:[public class Sample018 {
+    public static void main(String[] args) {
+        int result = multiply(3, 4); 
+        System.out.println(result);
+    }
+    
+    public static int multiply(int a, int b) {
+        return a * b;
+    }
+}
+
+]
+
+#=== Response to Sample019 ==
+Model :[deepseek]
+Error Count:[1 ]
+Detected Error:[ c.toString() - Method call on primitive type]
+Error Type:[Compilation Errors]
+Explanation:[ Clear ]
+Suggested Fix:[Remove .toString() since char can be printed directly, or convert to Character object ]
+Corrected Code:[public class Sample019 {
+    public static void main(String[] args) {
+        String s = "hello";
+        char c = s.charAt(1); // 'e'
+        System.out.println(c); // Direct printing of char
+    }
+}
+
+]
+
+#=== Response to Sample020 ==
+Model :[deepseek]
+Error Count:[2 ]
+Detected Error:[ int y = "10"; - Type mismatch (String to int) / 
+ Missing closing brace for the class]
+Error Type:[Compilation Errors]
+Explanation:[  Clear ]
+Suggested Fix:[  Convert String to int using Integer.parseInt() or use numeric value                                            
+2. Add the missing closing brace for the class ]
+Corrected Code:[public class Sample020 {
+    public static void main(String[] args) {
+        int x = 5;
+        int y = 10; // Changed from String to int
+        System.out.println(x + y);
+    }
+}
+public class Sample020 {
+    public static void main(String[] args) {
+        int x = 5;
+        int y = Integer.parseInt("10"); // Convert String to int
+        System.out.println(x + y);
+    }
+}
+
+]
+
+#=== Response to Sample021 ==
+Model :[deepseek]
+Error Count:[ 1]
+Detected Error:[int number = "Ten"; - Type mismatch (String to int) ]
+Error Type:[Compilation Errors]
+Explanation:[  clear]
+Suggested Fix:[Use a numeric value directly, or if you need to convert from string,
+ use Integer.parseInt() with a valid numeric string ]
+Corrected Code:[public class Sample021 {
+    public static void main(String[] args) {
+        int number = 10; // Use numeric value directly
+        System.out.println(number);
+    }
+}
+
+public class Sample021 {
+    public static void main(String[] args) {
+        int number = Integer.parseInt("10"); // Valid numeric string
+        System.out.println(number);
+    }
+}
+
+]
+
+#=== Response to Sample022 ==
+Model :[deepseek]
+Error Count:[1 ]
+Detected Error:[ boolean flag = 1; - Type mismatch (int to boolean) ]
+Error Type:[Compilation Errors]
+Explanation:[Clear ]
+Suggested Fix:[ Use boolean values true or false instead of numeric values ]
+Corrected Code:[public class Sample022 {
+    public static void main(String[] args) {
+        boolean flag = true; // Use boolean value
+        System.out.println(flag);
+    }
+}
+
+Alternative Corrected Code (if you need to represent 1 as true):
+public class Sample022 {
+    public static void main(String[] args) {
+        int value = 1;
+        boolean flag = (value == 1); // Convert int to boolean condition
+        System.out.println(flag);
+    }
+}
+
+]
+
+#=== Response to Sample023 ==
+Model :[deepseek]
+Error Count:[1 ]
+Detected Error:[ int a = 5 - Missing semicolon]
+Error Type:[Compilation Errors]
+Explanation:[Clear ]
+Suggested Fix:[ Add a semicolon after int a = 5]
+Corrected Code:[public class Sample023 {
+    public static void main(String[] args) {
+        int a = 5;
+        System.out.println(a);
+    }
+} 
+
+]
+
+#=== Response to Sample024 ==
+Model :[deepseek]
+Error Count:[ 1]
+Detected Error:[ s.charAt() - Missing required parameter]
+Error Type:[Compilation Errors]
+Explanation:[ Clear]
+Suggested Fix:[ Provide a valid index parameter (0 to s.length()-1) for the charAt() method]
+Corrected Code:[public class Sample024 {
+    public static void main(String[] args) {
+        String s = "Java";
+        System.out.println(s.charAt(0)); // Valid index 0-3 for "Java"
+    }
+}
+
+]
+
+#=== Response to Sample025 ==
+Model :[deepseek]
+Error Count:[1 ]
+Detected Error:[ Missing closing parenthesis and semicolon]
+Error Type:[Compilation Errors]
+Explanation:[Clear ]
+Suggested Fix:[ Add the missing closing parenthesis and semicolon to complete the statement]
+Corrected Code:[public class Sample025 {
+    public static void main(String[] args) {
+        int x = 5;
+        int y = 10;
+        System.out.println(x + y);
+    }
+}
+
+]
+
+#=== Response to Sample026 ==
+Model :[deepseek]
+Error Count:[1 ]
+Detected Error:[Missing closing brace for the if block ]
+Error Type:[Compilation Errors]
+Explanation:[  Clear]
+Suggested Fix:[ Add the missing closing brace after the if block's statement and before the else clause]
+Corrected Code:[public class Sample026 {
+    public static void main(String[] args) {
+        int x = 5;
+        if (x == 5) {
+            System.out.println("Five");
+        } else {
+            System.out.println("Not Five");
+        }
+    }
+}
+
+Alternative Corrected Code (without braces for else):
+public class Sample026 {
+    public static void main(String[] args) {
+        int x = 5;
+        if (x == 5) {
+            System.out.println("Five");
+        } else
+            System.out.println("Not Five");
+    }
+
+]
+
+#=== Response to Sample027 ==
+Model :[deepseek]
+Error Count:[1 ]
+Detected Error:[s.substring(1, "3") - Type mismatch in parameter ]
+Error Type:[Compilation Errors]
+Explanation:[ Clear]
+Suggested Fix:[ Convert the second parameter from String to int, 
+either by using a numeric literal or parsing the string]
+Corrected Code:[public class Sample027 {
+    public static void main(String[] args) {
+        String s = "test";
+        System.out.println(s.substring(1, 3)); // Use int literal
+    }
+}Alternative Corrected Code (if string conversion is needed):
+public class Sample027 {
+    public static void main(String[] args) {
+        String s = "test";
+        System.out.println(s.substring(1, Integer.parseInt("3"))); // Convert string to int
+    }
+}
+
+
+]
+
+#=== Response to Sample028 ==
+Model :[deepseek]
+Error Count:[1 ]
+Detected Error:[ System.out.println(Z); - Undefined variable (wrong case)]
+Error Type:[Compilation Errors]
+Explanation:[Clear ]
+Suggested Fix:[ Use the correct variable name z (lowercase) to match the declaration]
+Corrected Code:[public class Sample028 {
+    public static void main(String[] args) {
+        int x = 5;
+        int y = 10;
+        int z = x + y;
+        System.out.println(z); 
+    }
+}
+
+]
+
+#=== Response to Sample029 ==
+Model :[deepseek]
+Error Count:[1]
+Detected Error:[int sum = x + y - Missing semicolon ]
+Error Type:[Compilation Errors]
+Explanation:[ Clear]
+Suggested Fix:[ Add a semicolon after int sum = x + y]
+Corrected Code:[public class Sample029 {
+    public static void main(String[] args) {
+        int x = 5;
+        int y = 10;
+        int sum = x + y;
+        System.out.println(sum); 
+    }
+}
+
+]
+
+#=== Response to Sample030 ==
+Model :[deepseek]
+Error Count:[3 ]
+Detected Error:[s.length - Missing parentheses for method call
+s.toLowercase() - Incorrect method name
+Missing closing brace for the class ]
+Error Type:[Compilation Errors]
+Explanation:[ Clear]
+Suggested Fix:[ 1. Use length() with parentheses/ Use correct method name toLowerCase()
+/Add missing closing brace for the class]
+Corrected Code:[public class Sample030 {
+    public static void main(String[] args) {
+        String s = "Java";
+        System.out.println(s.length());
+        System.out.println(s.toLowerCase()); 
+    }
+}
+
+]
+
+#=== Response to Sample031 ==
+Model :[deepseek]
+Error Count:[ 1]
+Detected Error:[Missing closing parenthesis and semicolon in else statement ]
+Error Type:[Compilation Errors]
+Explanation:[ Clear]
+Suggested Fix:[Add the missing closing parenthesis and semicolon to complete the else statement
+
+ ]
+Corrected Code:[public class Sample031 {
+    public static void main(String[] args) {
+        int x = 5;
+        if (x > 3)
+            System.out.println("Yes");
+        else
+            System.out.println("No");
+    }
+}
+
+]
+
+#=== Response to Sample032 ==
+Model :[deepseek]
+Error Count:[1 ]
+Detected Error:[System.out.println(resultt); - Undefined variable (typo) ]
+Error Type:[Compilation Errors]
+Explanation:[Clear ]
+Suggested Fix:[ Use the correct variable name result (single 't') to match the declaration
+]
+Corrected Code:[public class Sample032 {
+    public static void main(String[] args) {
+        int x = 5;
+        int y = 10;
+        int result = x + y;
+        System.out.println(result); 
+    }
+}
+
+]
+
+#=== Response to Sample033 ==
+Model :[deepseek]
+Error Count:[ 1]
+Detected Error:[ s.charAt("2") - Type mismatch in parameter
+]
+Error Type:[Compilation Errors]
+Explanation:[ Clear]
+Suggested Fix:[Convert the string parameter to an integer, either by using a numeric literal or parsing the string
+ ]
+Corrected Code:[
+public class Sample033 {
+    public static void main(String[] args) {
+        String s = "Java";
+        System.out.println(s.charAt(2)); // Use int literal
+    }
+}
+Alternative Corrected Code (if string conversion is needed):
+
+public class Sample033 {
+    public static void main(String[] args) {
+        String s = "Java";
+        System.out.println(s.charAt(Integer.parseInt("2"))); // Convert string to int
+    }
+}
+]
+
+#=== Response to Sample034 ==
+Model :[deepseek]
+Error Count:[1 ]
+Detected Error:[ System.out.println(z; - Missing closing parenthesis]
+Error Type:[Compilation Errors]
+Explanation:[ Clear]
+Suggested Fix:[ Add the missing closing parenthesis after the variable z
+]
+Corrected Code:[public class Sample034 {
+    public static void main(String[] args) {
+        int x = 5;
+        int y = 10;
+        int z = x + y;
+        System.out.println(z);
+    }
+}
+
+]
+
+#=== Response to Sample035 ==
+Model :[deepseek]
+Error Count:[ 1]
+Detected Error:[System.out.println("Sum is: " + Z); - Undefined variable (wrong case) ]
+Error Type:[Compilation Errors]
+Explanation:[Clear ]
+Suggested Fix:[Use the correct variable name z (lowercase) to match the declaration
+
+ ]
+Corrected Code:[public class Sample035 {
+    public static void main(String[] args) {
+        int x = 5;
+        int y = 10;
+        int z = x + y;
+        System.out.println("Sum is: " + z); 
+    }
+}
+
+]
+
+#=== Response to Sample036 ==
+Model :[deepseek]
+Error Count:[1 ]
+Detected Error:[ System.out.println("Result: " + result); - Undefined variable
+]
+Error Type:[Compilation Errors]
+Explanation:[ Clear]
+Suggested Fix:[Use the correct variable name z which contains the sum, or declare and initialize a result variable
+ ]
+Corrected Code:[public class Sample036 {
+    public static void main(String[] args) {
+        int x = 5;
+        int y = 10;
+        int z = x + y;
+        System.out.println("Result: " + z); // Use existing variable z
+    }
+}public class Sample036 {
+    public static void main(String[] args) {
+        int x = 5;
+        int y = 10;
+        int result = x + y; // Declare result variable
+        System.out.println("Result: " + result);
+    }
+}
+
+
+]
+
+#=== Response to Sample037 ==
+Model :[deepseek]
+Error Count:[ 1]
+Detected Error:[int class = 10; - Using reserved keyword as variable name ]
+Error Type:[Compilation Errors]
+Explanation:[Clear ]
+Suggested Fix:[ Use a different variable name that is not a Java reserved keyword ]
+Corrected Code:[public class Sample037 {
+    public static void main(String[] args) {
+        int number = 10; // Use non-reserved keyword
+        System.out.println(number);
+    }
+}
+
+]
+
+#=== Response to Sample038 ==
+Model :[deepseek]
+Error Count:[2 ]
+Detected Error:[public class InnerClass - Missing opening and closing braces for inner class
+int x = 5; - Statement outside any method or block
+ ]
+Error Type:[Compilation Errors]
+Explanation:[Clear ]
+Suggested Fix:[ 
+]
+Corrected Code:[public class Sample038 {
+    public class InnerClass {
+        int x = 5; // Variable inside inner class
+    }
+    
+    public static void main(String[] args) {
+        // Or declare variable in main method
+    }
+}
+
+public class Sample038 {
+    int x = 5; // Instance variable in outer class
+    
+    public class InnerClass {
+        // Inner class can access outer class variable x
+    }
+}
+
+]
+
+#=== Response to Sample039 ==
+Model :[deepseek]
+Error Count:[ 1]
+Detected Error:[ printMessage("Hello"); - Method not defined
+]
+Error Type:[Compilation Errors]
+Explanation:[ Clear]
+Suggested Fix:[Define the printMessage method with the proper parameter and return type
+
+ ]
+Corrected Code:[public class Sample039 {
+    public static void main(String[] args) {
+        printMessage("Hello");
+    }
+    
+    public static void printMessage(String message) {
+        System.out.println(message);
+    }
+}
+
+]
+
+#=== Response to Sample040 ==
+Model :[deepseek]
+Error Count:[ 2]
+Detected Error:[ System.out.println("Total: " + total); - Undefined variable
+Missing closing brace for the class]
+Error Type:[Compilation Errors]
+Explanation:[Clear ]
+Suggested Fix:[Use the existing variable z or declare a total variable
+
+Add the missing closing brace for the class
+
+ ]
+Corrected Code:[public class Sample040 {
+    public static void main(String[] args) {
+        int x = 5;
+        int y = 10;
+        int z = x + y;
+        System.out.println("Sum is: " + z);
+        System.out.println("Total: " + z); // Use existing variable z
+    }
+}
+
+public class Sample040 {
+    public static void main(String[] args) {
+        int x = 5;
+        int y = 10;
+        int z = x + y;
+        int total = z; // Declare total variable
+        System.out.println("Sum is: " + z);
+        System.out.println("Total: " + total);
+    }
+}
+]
+
+#=== Response to Sample041 ==
+Model :[deepseek]
+Error Count:[ 1]
+Detected Error:[ break; - Break statement outside loop or switch]
+Error Type:[Compilation Errors]
+Explanation:[Clear ]
+Suggested Fix:[Remove the break statement or use it within a proper loop or switch statement
+
+ ]
+Corrected Code:[ 
+public class Sample041 {
+    public static void main(String[] args) {
+        // break; removed - no need for break here
+    }
+}
+public class Sample041 {
+    public static void main(String[] args) {
+        for (int i = 0; i < 10; i++) {
+            if (i == 5) {
+                break; // Valid break inside loop
+            }
+            System.out.println(i);
+        }
+    }
+}
+
+]
+
+
+
+#=== Response to Sample042 ==
+Model :[deepseek]
+Error Count:[1 ]
+Detected Error:[int result = name * 2; - Invalid operation on String
+ ]
+Error Type:[Compilation Errors]
+Explanation:[ Clear]
+Suggested Fix:[ If you want to repeat the string, use string concatenation or appropriate string methods. 
+If you want numeric operations, convert the string to a number first.]
+Corrected Code:[public class Sample042 {
+    public static void main(String[] args) {
+        String name = "Alanoud";
+        String result = name + name; // Concatenate string twice
+        System.out.println(result);
+    }
+}
+
+
+Alternative Corrected Code (Numeric conversion):
+public class Sample042 {
+    public static void main(String[] args) {
+        String numberString = "5"; // If you meant to use numbers
+        int result = Integer.parseInt(numberString) * 2;
+        System.out.println(result);
+    }
+}
+
+Using String.repeat() (Java 11+):
+public class Sample042 {
+    public static void main(String[] args) {
+        String name = "Alanoud";
+        String result = name.repeat(2); // Repeat string twice
+        System.out.println(result);
+    }
+}
+
+]
+
+#=== Response to Sample043 ==
+Model :[deepseek]
+Error Count:[1 ]
+Detected Error:[int y = "10"; - Type mismatch (String to int)
+
+ ]
+Error Type:[Compilation Errors]
+Explanation:[Clear ]
+Suggested Fix:[ Convert the String to int using Integer.parseInt() or use a numeric literal
+]
+Corrected Code:[public class Sample043 {
+    public static void main(String[] args) {
+        int x = 5;
+        int y = 10; // Use numeric literal
+        System.out.println(x + y); 
+    }
+}
+
+public class Sample043 {
+    public static void main(String[] args) {
+        int x = 5;
+        int y = Integer.parseInt("10"); // Convert String to int
+        System.out.println(x + y); 
+    }
+}
+
+]
+
+#=== Response to Sample044 ==
+Model :[deepseek]
+Error Count:[ 1]
+Detected Error:[if x == 5 { - Missing parentheses around condition
+
+ ]
+Error Type:[Compilation Errors]
+Explanation:[  Clear]
+Suggested Fix:[Add parentheses around the condition x == 5
+
+ ]
+Corrected Code:[public class Sample044 {
+    public static void main(String[] args) {
+        int x = 5;
+        if (x == 5) { 
+            System.out.println("Yes");
+        }
+    }
+}
+
+
+]
+
+#=== Response to Sample045 ==
+Model :[deepseek]
+Error Count:[1 ]
+Detected Error:[StringBuilder sb = StringBuilder("مرحبا"); - Missing new keyword
+ ]
+Error Type:[Compilation Errors]
+Explanation:[Clear ]
+Suggested Fix:[Add the new keyword before the StringBuilder constructor call
+
+ ]
+Corrected Code:[public class Sample045 {
+    public static void main(String[] args) {
+        StringBuilder sb = new StringBuilder("مرحبا"); 
+        System.out.println(sb);
+    }
+}
+
+]
+
+#=== Response to Sample046 ==
+Model :[deepseek]
+Error Count:[ 1]
+Detected Error:[int result = x + y; - Type mismatch in operation
+ ]
+Error Type:[Compilation Errors]
+Explanation:[ Clear]
+Suggested Fix:[ Convert String to int first, or change result type to String
+]
+Corrected Code:[public class Sample046 {
+    public static void main(String[] args) {
+        int x = 5;
+        String y = "10";
+        int result = x + Integer.parseInt(y); // Convert String to int
+        System.out.println(result);
+    }
+}
+Alternative Corrected Code:
+
+java
+public class Sample046 {
+    public static void main(String[] args) {
+        int x = 5;
+        String y = "10";
+        String result = x + y; // String concatenation
+        System.out.println(result);
+    }
+}
+
+
+
+
+
+
+
+
+
+
+]
+
+#=== Response to Sample047 ==
+Model :[deepseek]
+Error Count:[ 1]
+Detected Error:[ ]
+Error Type:[Compilation Errors]
+Explanation:[ Clear]
+Suggested Fix:[Add the correct parameter list (String[] args) with parentheses
+
+ ]
+Corrected Code:[
+
+]
+
+#=== Response to Sample048 ==
+Model :[deepseek]
+Error Count:[ 1]
+Detected Error:[new Sample050(); - Class Sample050 not found or not accessible ]
+Error Type:[Compilation Errors]
+Explanation:[ Clear]
+Suggested Fix:[Define Sample050 class before Sample048, or ensure it's in the same file/package
+ ]
+Corrected Code:[// Define Sample050 first or ensure it exists
+class Sample050 {
+    // Class content
+}
+
+public class Sample048 {
+    public static void main(String[] args) {
+        Sample050 obj = new Sample050(); 
+        System.out.println("تم الإنشاء");
+    }
+}
+
+]
+
+#=== Response to Sample049 ==
+Model :[deepseek]
+Error Count:[1 ]
+Detected Error:[System.out.println("لن يتم الوصول لهذا السطر"); - Unreachable code
+ ]
+Error Type:[Compilation Errors]
+Explanation:[Clear ]
+Suggested Fix:[ Move the print statement before the return statement, or remove the return statement
+]
+Corrected Code:[public class Sample049 {
+    public static void main(String[] args) {
+        System.out.println("لن يتم الوصول لهذا السطر");
+        return; // Now this is acceptable
+    }
+}
+
+Alternative Corrected Code:
+
+java
+public class Sample049 {
+    public static void main(String[] args) {
+        System.out.println("لن يتم الوصول لهذا السطر");
+        // return; removed - not needed in void methods
+    }
+}
+]
+
+#=== Response to Sample050 ==
+Model :[deepseek]
+Error Count:[ 1]
+Detected Error:[ "Alanoud" > "Aisha" - Invalid comparison operator for strings
+]
+Error Type:[Compilation Errors]
+Explanation:[Clear ]
+Suggested Fix:[ Use compareTo() method for lexicographical comparison
+]
+Corrected Code:[ public class Sample050 {
+    public static void main(String[] args) {
+        boolean result = "Alanoud".compareTo("Aisha") > 0; 
+        System.out.println(result);
+    }
+}
+
+Alternative Corrected Code:
+
+java
+public class Sample050 {
+    public static void main(String[] args) {
+        boolean result = "Alanoud".length() > "Aisha".length(); 
+        System.out.println(result);
+    }
+}
+
+]
